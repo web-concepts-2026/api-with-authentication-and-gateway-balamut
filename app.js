@@ -2,8 +2,6 @@ import path, { join } from 'node:path'
 import AutoLoad from "@fastify/autoload";
 import { fileURLToPath } from "node:url";
 import { fastifyStatic } from "@fastify/static";
-import { handleRequest } from './hooks/authentication-hook.js';
-import { fastifyJwt} from "@fastify/jwt";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -31,15 +29,8 @@ export default async function (fastify, opts) {
     options: Object.assign({}, opts),
   });
 
-  await fastify.register(async function protectedApi(instance) {
-    instance.addHook('onRequest', instance.authenticate)
-    await instance.register(apiRoutes)
-  }, { prefix: '/api' })
-
   fastify.register(fastifyStatic, {
     root: join(__dirname, "public"),
     prefix: "/"
   });
-
-  fastify.addHook('onRequest', handleRequest)
 }

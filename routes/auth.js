@@ -1,3 +1,4 @@
+
 const authenticationSchema = {
   body: {
     type: "object",
@@ -11,12 +12,27 @@ const authenticationSchema = {
 };
 
 export default async function (fastify, opts) {
-  fastify.get(
-    "/auth",
-    { schema: createUserSchema },
-    async function (request, reply) {
+  fastify.post(                          
+    "/auth",                                                    
+    { schema: authenticationSchema },
+    async function (request, reply) {       
       const { login, password } = request.body;
+      if (
+        login != process.env.USER_LOGIN ||
+        password != process.env.USER_PASSWORD
+      ) {
+        return reply.code(401).send({ error: "  Unauthorized" });
+      }
+      const token = fastify.jwt.sign(
+        {
+          sub: login,
+          login: login
+        },
+        {
+          expiresIn: "15m"
+        }
+      );
+      return reply.code(201).send({ token: `${token}` });
     },
   );
-  
 }
