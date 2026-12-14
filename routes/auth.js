@@ -5,8 +5,8 @@ const authenticationSchema = {
     required: ["login", "password"],
     additionalProperties: false,
     properties: {
-      login: { type: "string", minLength: 3, maxLength: 30 },
-      password: { type: "string", minLength: 8, maxLength: 30 },
+      login: { type: "string", minLength: 2, maxLength: 30 },
+      password: { type: "string", minLength: 2, maxLength: 30 },
     },
   },
 };
@@ -21,7 +21,7 @@ export default async function (fastify, opts) {
         login != process.env.USER_LOGIN ||
         password != process.env.USER_PASSWORD
       ) {
-        return reply.code(401).send({ error: "  Unauthorized" });
+        return reply.code(401).send({ error: "Incorrect login or password" });
       }
       const token = fastify.jwt.sign(
         {

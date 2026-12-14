@@ -19,13 +19,17 @@
       <button type="button" class="wishlist-btn" id="wishlist-btn">
         ♡ Wishlist <span class="badge" id="wishlist-count">0</span>
       </button>
+      <button type="button" class="wishlist-btn" id="logout-btn">
+        Logout
+      </button>
+      <div id="name"></div>
     </div>
   </header>
 
   <main class="container">
     <div class="catalog-header">
       <h1>Catalog</h1>
-      <p id="status" class="status">Showing 3 of 61 products</p>
+      <p id="status" class="status">Loading products...</p>
     </div>
 
     <!-- Example markup for one product. Replace these static rows with ones rendered from the API. -->
@@ -96,14 +100,16 @@
           <p class="stock low">Low stock · 3 pcs</p>
           <button type="button" class="btn btn-primary">Add to wishlist</button>
         </div>
-      </li>
-    </ul> -->
+      </li> -->
+    </ul>
 
-    <nav class="pagination" id="pagination">
+    <!-- AI-GENERATED START: Pagination controls with numbered page buttons container -->
+    <nav class="pagination" id="pagination" aria-label="Catalog pagination">
       <button type="button" class="btn" id="prev">Previous</button>
-      <span class="page-info" id="info">1 / 6</span>
+      <div class="page-numbers" id="page-numbers"></div>
       <button type="button" class="btn" id="next">Next</button>
     </nav>
+    <!-- AI-GENERATED END -->
   </main>
 
   <footer class="site-footer">

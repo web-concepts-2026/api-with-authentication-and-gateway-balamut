@@ -1,0 +1,201 @@
+<!-- AI generated -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In · GadgetHub</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .auth-main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    }
+
+    .auth-header {
+      margin-bottom: 20px;
+    }
+
+    .auth-header h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+    }
+
+    .auth-header p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+    }
+
+    .auth-error {
+      margin: 0;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      color: var(--danger);
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+    }
+
+    .auth-submit {
+      width: 100%;
+      padding: 10px 14px;
+      margin-top: 4px;
+    }
+
+    .auth-footer-note {
+      margin: 18px 0 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">Gadget<span>Hub</span></a>
+    </div>
+  </header>
+
+  <main class="container auth-main">
+    <section class="auth-card" aria-labelledby="login-heading">
+      <div class="auth-header">
+        <h1 id="login-heading">Sign in</h1>
+        <p>Access your GadgetHub account and protected API features</p>
+      </div>
+
+      <form id="login-form" class="auth-form">
+        <p id="login-error" class="auth-error" hidden></p>
+
+        <div class="form-group">
+          <label for="email">Login</label>
+          <input
+            id="email"
+            name="email"
+            placeholder="bib"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="••••••••"
+            autocomplete="current-password"
+            required
+          >
+        </div>
+
+        <button type="submit" class="btn btn-primary auth-submit" id="submit-btn">
+          Sign in
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 GadgetHub · KSE Web Concepts · DOM practice</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    const form = document.querySelector('#login-form')
+    const errorEl = document.querySelector('#login-error')
+    const submitBtn = document.querySelector('#submit-btn')
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault()
+      errorEl.hidden = true
+      submitBtn.disabled = true
+      submitBtn.textContent = 'Signing in...'
+
+      const login = form.email.value.trim()
+      const password = form.password.value
+
+      try {
+        const response = await fetch('/auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ login, password })
+        })
+
+        const data = await response.json().catch(() => ({}))
+
+        if (!response.ok) {
+          throw new Error(data.error || data.message || 'Invalid email or password')
+        }
+
+        const token = data.token || data.accessToken
+        if (token) {
+          localStorage.setItem('token', token)
+        }
+
+        window.location.href = '/'
+      } catch (err) {
+        errorEl.textContent = err.message
+        errorEl.hidden = false
+      } finally {
+        submitBtn.disabled = false
+        submitBtn.textContent = 'Sign in'
+      }
+    })
+  </script>
+</body>
+</html>
+<!-- End AI generated -->

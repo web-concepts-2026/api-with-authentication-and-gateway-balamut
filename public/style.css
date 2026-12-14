@@ -256,10 +256,39 @@ main { flex: 1; padding: 32px 20px 48px; }
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 8px;
+  flex-wrap: wrap;
   margin-top: 32px;
 }
 .page-info { color: var(--muted); font-size: 0.9rem; }
+
+/* AI-GENERATED START: Numbered pagination buttons */
+.page-numbers {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.btn-page {
+  min-width: 38px;
+  padding: 8px 10px;
+  text-align: center;
+}
+
+.btn-page.active {
+  color: #fff;
+  background: var(--primary);
+  border-color: var(--primary);
+  cursor: default;
+}
+
+.page-ellipsis {
+  padding: 0 4px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+/* AI-GENERATED END */
 
 /* Footer */
 .site-footer {
